@@ -1,6 +1,13 @@
 # SISTEMAS OPERATIVOS I
 Script en bash Práctica Unidad 3 
+
+
+
+
 Jorge Toapanta
+
+
+
 Bryan Guanotuña
 
 # Resumen
@@ -21,35 +28,36 @@ Así como existen ciclos, variables entre otros dentro de la programación. Exis
 * Reconocer las herramientas como los ciclos implementados dentro de un entorno de programación.
 * Hacer uso de comandos aprendidos hasta el momento.
 # Desarrollo
-Si hablábamos de la herramienta AWK dentro de Centos podemos decirlo en términos genérales que este nos permite buscar como procesar o hasta la posibilidad modificar nuestra salida de texto según lo que se pida o se necesite.[2]
+Si hablamos de la herramienta AWK dentro de Centos podemos decirlo en términos genérales que este nos permite buscar como procesar o hasta la posibilidad modificar nuestra salida de texto según lo que se pida o se necesite.[2]
 Existen un sin numero de usos y combinaciones, en el siguiente Script generado se aprecian muchos de ellos asi como el uso de ciertos delimitadores.
 
 ## Script 1:
 En este lo que se busca es generar un script que se ejecute que contenga las siguientes opciones a través de un menú.
 
 1. Listar los usuarios existentes en el sistema.
-function listar_usuarios {
-    echo "Usuarios en el sistema:"
-    cut -d: -f1 /etc/passwd   #(-f1 para especificar cada linea del archico, -d: como delimitador)       
-}
+`function listar_usuarios
+ {echo "Usuarios en el sistema'
+    cut -d: -f1 /etc/passwd  
+ #(-f1 para especificar cada linea del archico, -d: como delimitador)       
+}`
 
 2. Listar todos los grupos existen en el sistema.
 
-function listar_grupos {
+`function listar_grupos {
     echo "Grupos en el sistema:"
     cut -d: -f1 /etc/group
-}
+}`
 
 3. Listar las terminales disponibles en el sistema.
 
-function listar_terminales {
+` function listar_terminales {
     echo "Terminales disponibles en el sistema:"
     ls /dev/pts
-}
+} `
 
 4. Elejir un usuario o ingrese el nombre de usuarios y muestre a que grupos pertenece.
 
-function grupos_usuario {
+`function grupos_usuario {
     read -p "Ingrese el nombre del usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Grupos a los que pertenece $usuario:"
@@ -57,11 +65,11 @@ function grupos_usuario {
     else
         echo "Error: El usuario $usuario no existe."
     fi
-}
+}`
 
 5. Elijir un grupo o ingrese el nombre de grupo y muestre los usuarios de ese grupo.
 
-function usuarios_grupo {
+`function usuarios_grupo {
     read -p "Ingrese el nombre del grupo: " grupo
     if getent group "$grupo" &>/dev/null; then
         echo "Usuarios en el grupo $grupo:"
@@ -69,18 +77,18 @@ function usuarios_grupo {
     else
         echo "Error: El grupo $grupo no existe."
     fi
-}
+} `
 
 6. Para Mostrar todo la informacion disponible respecto a un usuario.
 
-#Con read -p: solicitamos al usario que ingrese un nombre
-#Con if id "$usuario" &>/dev/null: Verificamos si el usuario esta dentro de nuestro archivo
+` #Con read -p: solicitamos al usario que ingrese un nombre
+#Con if id "$usuario" &>/dev/null: Verificamos si el usuario esta dentro de nuestro archivo `
 
 En cada uno de las opciones se debe validar que el usuario o grupo existan, caso contrario mostrar mensaje de error.
 
 #Para que nos de un error en casoi de no validar un nombre usamos la funcion else (fi para terminar el proceso o búsqueda)
 
-function info_usuario {
+` function info_usuario {
     read -p "Ingrese el nombre del usuario: " usuario
     if id "$usuario" &>/dev/null; then
         echo "Información del usuario $usuario:"
@@ -96,13 +104,13 @@ function info_usuario {
     else
         echo "Error: El usuario $usuario no existe."
     fi
-}
+} `
 
-#While como aprendimos es un bucle infinito en eeste caso hasta que se escoja la opción de exit.
+#While como aprendimos es un bucle infinito en este caso hasta que se escoja la opción de exit.
 
 #Usamos case para evaluar una o varias variables o en este caso para especificar el fin de la estructura.
 
-while true; do
+`while true; do
     echo "Menú:"
     echo "1. Listar los usuarios existentes en el sistema"
     echo "2. Listar todos los grupos existen en el sistema"
@@ -123,7 +131,11 @@ while true; do
         7) exit ;;
         *) echo "Opción no válida. Intente de nuevo." ;;
     esac
-done
+done `
+
+
+
+
 
 ## Script 2
 
@@ -139,18 +151,18 @@ archivo="logs_01SO01-Oct24–Mar25_20241221-0944.csv"
 
 #Verificar si el archivo existe
 
-if [[ ! -f $archivo ]]; then
+`if [[ ! -f $archivo ]]; then
     echo "Error: El archivo $archivo no existe."
     exit 1
-fi
+fi `
 
 #Mostrar encabezados
 
-echo -e "Nombre completo del usuario\t\tNombre de evento\t\tDirección IP"
+`echo -e "Nombre completo del usuario\t\tNombre de evento\t\tDirección IP"`
 
 #Combinar los valores únicos y mostrarlos de forma ordenada
 
-awk -F',' '
+`awk -F',' '
 BEGIN {
     printf "%-40s %-30s %-20s\n", "Nombre completo del usuario", "Nombre de evento", "Dirección IP";
     print "-------------------------------------------------------------------------------------"
@@ -170,7 +182,7 @@ END {
         }
     }
 }
-' "$archivo"
+' "$archivo" `
 
 En este punto ya se tiene el comando o script básico para los siguientes puntos se implementan, líneas de comando con bucles y condicionales como combinaciones para obtener cierto salida en específico mediante el uso del menú programado.
 
@@ -178,7 +190,7 @@ En este punto ya se tiene el comando o script básico para los siguientes puntos
 2. Seleccionar un nombre completo de usuario (por medio de menú o ingreso desde teclado) y de tal usuario visualice ¨Nombre de evento¨ y la marca de tiempo (hora y fecha)
 3. De está selección generamos un archivo de salida separado por ¨;¨ con el nombre de archivo ¨usuario-fechaActual.csv¨
 
-if [[ ! -f $archivo ]]; then
+`if [[ ! -f $archivo ]]; then
     echo "Error: El archivo $archivo no existe."
     exit 1
 fi
@@ -189,7 +201,7 @@ function mostrar_menu {
     echo "Seleccione un nombre completo de usuario:"
     # Extraer nombres únicos de usuarios
     awk -F',' 'NR > 1 {print $2}' "$archivo" | sort -u | nl
-}
+}`
 
 #Función para generar el archivo de salida
 
@@ -245,7 +257,7 @@ echo "Opción inválida. Intente nuevamente."
     #Generar el archivo de salida
 
     generar_archivo_salida "$usuario"
-done
+done 
 
 4. Con el Script terminado  se comprueba su funcionamiento así como dentro de la terminal o lo que hacemos es enviarlo desde nuestro servidor hasta Windows y lo ejecutamos desde Excel en donde se debe de ejecutar de igual manera con la orden que se desee visualizar.
 
